@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAL Unit 1 Crossword · Physics & Chemistry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">✚</div>
+      <div>
+        <h1>Unit 1 Crossword</h1>
+        <p>Pearson Edexcel International A Level revision</p>
+      </div>
+    </div>
+    <div class="timer" id="timer" title="Time">00:00</div>
+  </header>
+
+  <section class="controls">
+    <div class="tabs" id="tabs">
+      <button data-topic="physics" class="active">⚛️ Physics <small>WPH11 · Mechanics &amp; Materials</small></button>
+      <button data-topic="chemistry">🧪 Chemistry <small>WCH11 · Structure, Bonding &amp; Organic</small></button>
+      <button data-topic="mixed">🔀 Mixed <small>Both papers</small></button>
+    </div>
+    <div class="row">
+      <label class="size">Size
+        <select id="size">
+          <option value="10">Quick (10 clues)</option>
+          <option value="15" selected>Standard (15 clues)</option>
+          <option value="22">Big (22 clues)</option>
+        </select>
+      </label>
+      <button class="btn primary" id="newBtn">↻ New puzzle</button>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="board">
+      <div class="clue-bar" id="clueBar"><span class="cb-num"></span><span class="cb-text">Click a square to start</span></div>
+      <div class="grid-wrap" id="gridWrap"><div class="grid" id="grid"></div></div>
+      <div class="actions">
+        <button class="btn" id="checkBtn">✓ Check</button>
+        <button class="btn" id="revLetter">Reveal letter</button>
+        <button class="btn" id="revWord">Reveal word</button>
+        <button class="btn danger" id="revAll">Reveal all</button>
+        <button class="btn ghost" id="clearBtn">Clear</button>
+      </div>
+      <p class="hint">Tip: click a square twice (or press <kbd>Space</kbd>) to switch direction · <kbd>Tab</kbd> jumps to the next clue · arrow keys move.</p>
+    </section>
+
+    <aside class="clues">
+      <div class="progress"><div class="bar" id="progBar"></div><span id="progText">0%</span></div>
+      <div class="clue-col">
+        <h2>Across</h2>
+        <ol id="acrossList"></ol>
+      </div>
+      <div class="clue-col">
+        <h2>Down</h2>
+        <ol id="downList"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="confetti">🎉</div>
+      <h2>Puzzle complete!</h2>
+      <p id="modalText"></p>
+      <button class="btn primary" id="modalNew">Play another</button>
+      <button class="btn ghost" id="modalClose">Admire grid</button>
+    </div>
+  </div>
+
+  <footer>Questions based on the Pearson Edexcel IAL Physics (WPH11) and Chemistry (WCH11) Unit 1 specifications. Each puzzle is generated randomly from a bank of 120+ key terms.</footer>
+
+  <script src="words.js"></script>
+  <script src="crossword.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
